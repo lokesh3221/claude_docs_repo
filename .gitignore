@@ -1,0 +1,12 @@
+.venv/
+cdk.out/
+.cursor/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Vendored app — local install artefacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+documentation/*

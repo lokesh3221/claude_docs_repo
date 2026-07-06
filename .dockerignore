@@ -1,0 +1,13 @@
+# Shrink docker build context (CodeBuild uses repo root as context).
+# Mirrors key paths in constants.DOCKER_EXCLUDES for the Docker CLI.
+.git
+.cursor
+cdk.out
+.venv
+backend/.venv
+frontend/node_modules
+frontend/dist
+frontend/.vite
+**/__pycache__
+**/.pytest_cache
+**/node_modules

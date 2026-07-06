@@ -1,0 +1,14 @@
+# Production supervisor runtime dependencies only.
+#
+# Sub-agent containers (cw-subagent, metadata-subagent) are NOT listed here.
+# In production the supervisor reaches them over AgentCoreTransport — they
+# live in their own runtimes and the supervisor process does not import them.
+#
+# For local dev where the supervisor invokes sub-agents in-process via
+# LocalTransport, install with `pip install -r requirements-dev.txt`.
+
+strands-agents>=0.1.0
+pyyaml>=6.0
+boto3>=1.42.1
+botocore>=1.42.1
+numpy>=1.26.0

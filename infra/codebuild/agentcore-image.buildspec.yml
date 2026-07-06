@@ -1,0 +1,16 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Building $DOCKERFILE_PATH -> $IMAGE_URI"
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+  build:
+    commands:
+      - cd "$CODEBUILD_SRC_DIR"
+      - docker build --platform linux/arm64 -f "$DOCKERFILE_PATH" -t "$IMAGE_URI" .
+  post_build:
+    commands:
+      - 'REPO=$(echo "$IMAGE_URI" | awk -F/ "{print \$NF}" | cut -d: -f1)'
+      - 'TAG=$(echo "$IMAGE_URI" | cut -d: -f2)'
+      - 'if aws ecr describe-images --repository-name "$REPO" --image-ids imageTag="$TAG" >/dev/null 2>&1; then echo "Image tag $TAG already exists — skip push"; else docker push "$IMAGE_URI" && echo "Pushed $IMAGE_URI"; fi'

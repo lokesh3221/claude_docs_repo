@@ -1,0 +1,9 @@
+{
+  "app": "python3 app.py",
+  "context": {
+    "@aws-cdk/core:bootstrapQualifier": "rcabotv1",
+    "agentcoreInVpc": "true",
+    "cdkNagEnabled": "true",
+    "cdkNagVerbose": "false"
+  }
+}

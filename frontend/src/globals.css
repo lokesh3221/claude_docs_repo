@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* primary */
+  --color-pr: #7c5cfc;
+  --color-pr-deep: #5e3ef3;
+  --color-pr-light: #ede9ff;
+  --color-pr-soft: rgba(124,92,252,0.1);
+  --color-pr-glow: rgba(124,92,252,0.35);
+
+  /* backgrounds */
+  --color-bg: #f0f2f8;
+  --color-bg-page: #f0f2f8;
+  --color-bg-side: #1a1d27;
+  --color-bg-side2: #22263a;
+  --color-bg-main: #ffffff;
+  --color-bg-input: #f5f7fc;
+  --color-bg-card: #ffffff;
+
+  /* surface */
+  --color-sf: #ffffff;
+
+  /* borders */
+  --color-bd: #e4e8f2;
+  --color-bd-side: #2e334d;
+
+  /* text */
+  --color-tx: #0f1117;
+  --color-tx-2: #5a6478;
+  --color-tx-side: #c8ccdc;
+  --color-tx-side2: #6b7394;
+
+  /* muted */
+  --color-mu: #9aa3b8;
+
+  /* semantic */
+  --color-ok: #22c77a;
+  --color-wn: #f59e0b;
+  --color-dn: #f04f5a;
+
+  /* bot bubble */
+  --color-bot: #f5f7fc;
+
+  /* dark mode */
+  --color-dark-bg: #0d0f1a;
+  --color-dark-sf: #12141f;
+  --color-dark-bd: #1e2235;
+  --color-dark-tx: #eceef8;
+  --color-dark-tx2: #7b82a8;
+  --color-dark-mu: #3d4268;
+  --color-dark-input: #1a1d2e;
+  --color-dark-card: #1a1d2e;
+  --color-dark-side: #0a0c14;
+  --color-dark-side2: #111320;
+  --color-dark-main: #12141f;
+  --color-dark-bot: #1e2235;
+  --color-dark-tx-side: #c0c4dc;
+  --color-dark-tx-side2: #4a5070;
+  --color-dark-pr-light: rgba(124,92,252,0.15);
+  --color-dark-pr-soft: rgba(124,92,252,0.08);
+
+  /* border radius */
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 18px;
+  --radius-3xl: 20px;
+
+  /* shadows */
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 40px rgba(0,0,0,0.12);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.10);
+  --shadow-pr: 0 8px 32px rgba(124,92,252,0.28);
+  --shadow-pr-sm: 0 4px 18px rgba(124,92,252,0.35);
+  --shadow-pr-lg: 0 4px 14px rgba(124,92,252,0.4);
+  --shadow-dark-DEFAULT: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-dark-lg: 0 16px 64px rgba(0,0,0,0.7);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-tx);
+    background-color: var(--color-bg);
+    transition: background-color 0.2s, color 0.2s;
+  }
+  body.dark {
+    background-color: var(--color-dark-bg);
+    color: var(--color-dark-tx);
+  }
+}
+
+@layer utilities {
+  .bg-pr-gradient {
+    background: linear-gradient(135deg, #7c5cfc, #5e3ef3);
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes meshDrift {
+  0%   { opacity: 1;   transform: scale(1)    translateY(0); }
+  50%  { opacity: .88; transform: scale(1.04) translateY(-10px); }
+  100% { opacity: 1;   transform: scale(1)    translateY(0); }
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0);   opacity: .4; }
+  30%           { transform: translateY(-6px); opacity: 1;  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);   }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .4; }
+}

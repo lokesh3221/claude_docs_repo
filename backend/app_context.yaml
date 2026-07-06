@@ -1,0 +1,78 @@
+# Service catalogue for RCA investigations.
+# Replace placeholder IDs with your deployed resources, then upload to:
+#   s3://<config-bucket>/config/app_context.yaml
+
+application:
+  name: "my-platform"
+  description: "Example application — update for your environment"
+  region: "ap-south-1"
+
+  # Account-level settings used by cloudtrail and vpcflow sub-agents
+  cloudtrail_trail_name: "my-org-trail"
+  cloudtrail_log_group: "/aws/cloudtrail/my-org-trail"
+  vpc_id: "vpc-0123456789abcdef0"
+  vpc_flow_log_group: "/aws/vpc/flowlogs/my-vpc"
+
+services:
+
+  cloudfront-ui:
+    type: cdn
+    resource_name: "E1234567890ABC"
+    description: "CloudFront distribution for the web UI"
+    dependencies:
+      - s3-static-site
+    failure_modes:
+      - "504 — origin unreachable"
+      - "403 — OAC or bucket policy misconfigured"
+
+  s3-static-site:
+    type: storage
+    resource_name: "my-company-ui-bucket"
+    description: "S3 origin for static assets"
+    dependencies: []
+    failure_modes:
+      - "403 — bucket policy blocks CloudFront OAC"
+
+  cognito-auth:
+    type: auth
+    resource_name: "my-user-pool"
+    cloud_control_identifier: "ap-south-1_XXXXXXXXX"
+    description: "Cognito user pool for operator authentication"
+    dependencies: []
+    failure_modes:
+      - "NotAuthorizedException — invalid credentials"
+      - "Password policy change blocking existing users"
+
+  api-gateway:
+    type: api
+    resource_name: "my-rest-api"
+    cloud_control_identifier: "abc123xyz"
+    description: "REST API front door"
+    dependencies:
+      - lambda-api
+    log_group: "/aws/apigateway/my-rest-api/production"
+    failure_modes:
+      - "502/504 — Lambda integration timeout or error"
+      - "403 — authorizer rejected token"
+
+  lambda-api:
+    type: compute
+    resource_name: "my-api-handler"
+    description: "Primary API Lambda"
+    dependencies:
+      - dynamodb-sessions
+    log_group: "/aws/lambda/my-api-handler"
+    failure_modes:
+      - "Timeout — downstream dependency slow"
+      - "OutOfMemory — increase memory or fix leak"
+      - "AccessDenied — IAM or KMS on env/secrets"
+
+  dynamodb-sessions:
+    type: database
+    resource_name: "my-sessions-table"
+    description: "Session and state storage"
+    dependencies: []
+    log_group: null
+    failure_modes:
+      - "ProvisionedThroughputExceeded — switch to on-demand or raise capacity"
+      - "Throttling on hot partition key"
