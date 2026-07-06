@@ -1,0 +1,42 @@
+# Python
+.venv/
+venv/
+cdk_env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# CDK
+.cdk.staging/
+cdk.out/
+cdk.out.tmp/
+cdk.context.json
+
+# Node
+node_modules/
+frontend/react_app/build/
+frontend/react_app/.env
+
+# IDE / OS
+*.swp
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets / Config
+.env
+.bedrock_agentcore.yaml
+frontend/src/.env
+frontend/src/config.js
+
+# AWS CLI bundle
+awscliv2.zip
+aws/
+
+# Misc
+Internal/
+.claude/
+docs

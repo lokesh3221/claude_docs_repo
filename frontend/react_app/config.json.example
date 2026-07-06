@@ -1,0 +1,8 @@
+{
+  "VITE_COGNITO_REGION": "ap-south-1",
+  "VITE_COGNITO_USER_POOL_ID": "your-user-pool-id",
+  "VITE_COGNITO_CLIENT_ID": "your-app-client-id",
+  "VITE_TICKET_API_URL": "https://your-api.execute-api.region.amazonaws.com/stage/Ticket_classification",
+  "VITE_TICKET_API_KEY": "your-api-key",
+  "VITE_WEBSOCKET_BASE_URL": "wss://your-api-id.execute-api.region.amazonaws.com/stage"
+}

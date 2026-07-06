@@ -1,0 +1,29 @@
+{
+  "firstMessageId": "PLACEHOLDER_FIRST_MESSAGE_ID",
+  "field_map": {
+    "mobile": "FIELD_MOBILE",
+    "primary_category": "FIELD_PRIMARY_CATEGORY",
+    "service_type": "FIELD_SERVICE_TYPE",
+    "issue_description": "FIELD_ISSUE_DESCRIPTION",
+    "email": "FIELD_EMAIL",
+    "first_name": "FIELD_FIRST_NAME",
+    "last_name": "FIELD_LAST_NAME",
+    "customer_id": "FIELD_CUSTOMER_ID",
+    "product_model": "FIELD_PRODUCT_MODEL"
+  },
+  "static_values": {
+    "FIELD_STATUS": ["ACTIVE"],
+    "FIELD_CHANNEL": ["WEB"]
+  },
+  "dynamic_bindings": {
+    "mobile": "session.mobileNo",
+    "primary_category": "arg.primary_category",
+    "service_type": "arg.service_type",
+    "issue_description": "arg.issue_description_truncated",
+    "email": "session.emailId",
+    "first_name": "session.first_name",
+    "last_name": "session.last_name",
+    "customer_id": "session.customerId",
+    "product_model": "session.product_model"
+  }
+}

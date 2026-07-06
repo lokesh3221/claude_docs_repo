@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "5550100100": {
+      "customerName": "Demo User",
+      "emailId": "demo.user@example.com",
+      "accountId": "ACC-100001",
+      "customerId": "CUST-100001"
+    },
+    "5550100200": {
+      "customerName": "Sample Customer",
+      "emailId": "sample@example.com",
+      "accountId": "ACC-100002",
+      "customerId": "CUST-100002"
+    }
+  },
+  "default": {
+    "customerName": "Guest User",
+    "emailId": "guest@example.com",
+    "accountId": "ACC-GUEST",
+    "customerId": "CUST-GUEST"
+  }
+}

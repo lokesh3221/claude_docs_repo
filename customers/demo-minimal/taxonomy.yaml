@@ -1,0 +1,28 @@
+defaults:
+  fallback_service: General
+  fallback_category: General Inquiry
+services:
+  General:
+    description: General customer support inquiries
+    categories:
+      General Inquiry:
+        description: Uncategorized support request
+        examples:
+          - "I need help with my account"
+          - "General question about the product"
+  Login:
+    description: Account access and authentication issues
+    categories:
+      Password Reset:
+        description: Password recovery and reset issues
+        examples:
+          - "Forgot my password"
+          - "Reset link not working"
+  Billing:
+    description: Payment and subscription issues
+    categories:
+      Payment Failed:
+        description: Failed or declined payments
+        examples:
+          - "My payment was declined"
+          - "Charged twice for subscription"

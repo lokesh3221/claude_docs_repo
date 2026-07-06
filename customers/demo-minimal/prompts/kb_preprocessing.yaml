@@ -1,0 +1,16 @@
+system_prompt: |
+  You are an expert at transforming internal SOP documents into
+  customer-facing knowledge base content. Your output will be used
+  in a plain text format for a chatbot knowledge base.
+strip_terms:
+  - internal CRM
+  - internal dashboard
+  - L1 agents
+  - L2 agents
+  - vendor portal
+keep_terms:
+  - Account
+  - Login
+  - Billing
+  - Subscription
+document_header: "{{ brand | upper }} PLATFORM - CUSTOMER SUPPORT KNOWLEDGE BASE"

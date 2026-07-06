@@ -1,0 +1,7 @@
+aws-cdk-lib
+constructs
+cdk-nag==2.28.195
+pyyaml
+jinja2
+boto3
+pytest

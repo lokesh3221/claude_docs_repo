@@ -1,0 +1,44 @@
+{
+  "name": "frontend-react-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{js,jsx}\"",
+    "config:from-secret": "bash scripts/write-config-from-secret.sh dist/config.json",
+    "deploy:s3": "bash scripts/deploy-s3.sh"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.95.2",
+    "amazon-cognito-identity-js": "^6.3.16",
+    "autoprefixer": "^10.4.27",
+    "axios": "^1.16.0",
+    "postcss": "^8.5.8",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.15.0",
+    "tailwindcss": "^4.2.2"
+  },
+  "overrides": {
+    "js-cookie": "^3.0.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.1.0",
+    "fast-check": "^4.6.0",
+    "jsdom": "^29.0.1",
+    "prettier": "^3.8.1",
+    "vite": "^8.0.3",
+    "vitest": "^4.1.2"
+  }
+}

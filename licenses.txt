@@ -1,0 +1,36 @@
+ Name                               Version      License                              
+ PyYAML                             6.0.3        MIT License                          
+ Pygments                           2.20.0       BSD-2-Clause                         
+ attrs                              25.4.0       MIT                                  
+ aws-cdk-lib                        2.257.0      Apache-2.0                           
+ aws-cdk.asset-awscli-v1            2.2.273      Apache-2.0                           
+ aws-cdk.asset-node-proxy-agent-v6  2.1.2        Apache-2.0                           
+ aws-cdk.cloud-assembly-schema      53.28.0      Apache-2.0                           
+ boto3                              1.43.17      Apache-2.0                           
+ botocore                           1.43.17      Apache-2.0                           
+ cattrs                             25.3.0       MIT License                          
+ cdk-nag                            2.38.2       Apache-2.0                           
+ certifi                            2026.5.20    Mozilla Public License 2.0 (MPL 2.0) 
+ charset-normalizer                 3.4.7        MIT                                  
+ constructs                         10.6.0       Apache-2.0                           
+ docopt                             0.6.2        MIT License                          
+ et_xmlfile                         2.0.0        MIT License                          
+ idna                               3.18         BSD-3-Clause                         
+ importlib_resources                7.1.0        Apache-2.0                           
+ iniconfig                          2.3.0        MIT                                  
+ jmespath                           1.1.0        MIT License                          
+ jsii                               1.132.0      Apache Software License              
+ openpyxl                           3.1.5        MIT License                          
+ packaging                          26.2         Apache-2.0 OR BSD-2-Clause           
+ pipreqs                            0.4.13       Apache Software License              
+ pluggy                             1.6.0        MIT License                          
+ publication                        0.0.3        MIT License                          
+ pytest                             9.0.3        MIT                                  
+ python-dateutil                    2.9.0.post0  Apache Software License; BSD License 
+ requests                           2.34.2       Apache Software License              
+ s3transfer                         0.18.0       Apache Software License              
+ six                                1.17.0       MIT License                          
+ typeguard                          2.13.3       MIT License                          
+ typing_extensions                  4.15.0       PSF-2.0                              
+ urllib3                            2.7.0        MIT                                  
+ yarg                               0.1.10       MIT License                          

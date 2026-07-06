@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "request_template": {
+    "mobile": "{{mobile}}"
+  },
+  "response_paths": {
+    "customerId": "data.customer.id",
+    "customerName": "data.customer.name",
+    "emailId": "data.customer.email",
+    "accountId": "data.customer.accountId"
+  },
+  "display_fields": ["customerName", "emailId", "accountId"]
+}

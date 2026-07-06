@@ -1,0 +1,5 @@
+{
+  "request_template": {"mobile": "{{mobile}}"},
+  "method": "POST",
+  "display_fields": ["name", "email", "account_id"]
+}

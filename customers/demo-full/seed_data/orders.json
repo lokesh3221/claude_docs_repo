@@ -1,0 +1,50 @@
+{
+  "orders": [
+    {
+      "id": "ORD-001",
+      "order_number": "10004591",
+      "order_date": "2025-01-15 10:30:00",
+      "status": "Complete",
+      "total": {
+        "grand_total": {"value": 129.99, "currency": "USD"},
+        "discounts": [
+          {"label": "Welcome 10% off", "coupon_code": "WELCOME10", "amount": 10}
+        ]
+      },
+      "payment_methods": [
+        {
+          "payment_mode": "Credit Card",
+          "refund_amt": "25.00",
+          "refund_processed_on": "2025-02-01 14:00:00",
+          "refund_bank_ref_no": "REF-90001"
+        }
+      ],
+      "items": [
+        {"product_name": "Support Plan Pro", "quantity_ordered": 1, "price": 129.99}
+      ],
+      "dealer": {
+        "dealer_name": "Example Partner Store",
+        "city": "Example City",
+        "phone": "555-0100"
+      },
+      "shipping_address": {
+        "street": "100 Demo Street",
+        "city": "Example City",
+        "postcode": "10001",
+        "telephone": "5550100100"
+      },
+      "rating_details": {
+        "rating": 5,
+        "feedback": "Great",
+        "feedback_description": "Fast delivery"
+      }
+    },
+    {
+      "id": "ORD-002",
+      "order_number": "10004592",
+      "order_date": "2025-02-20 09:15:00",
+      "status": "Pending",
+      "total": {"grand_total": {"value": 49.50, "currency": "USD"}}
+    }
+  ]
+}

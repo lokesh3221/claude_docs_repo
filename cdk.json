@@ -1,0 +1,30 @@
+{
+  "app": "python3 app.py",
+  "context": {
+    "@aws-cdk/core:bootstrapQualifier": "cdkqualifr",
+    "customers": {
+      "demo-full": {
+        "prefix": "platform-demo",
+        "appName": "platform-support",
+        "brand": "DemoBrand",
+        "brandDomain": "example.com",
+        "stage": "Dev",
+        "geoAllowlist": "none",
+        "crmType": "mock",
+        "profileType": "mock",
+        "customerId": "demo-full"
+      },
+      "demo-minimal": {
+        "prefix": "platform-demo-min",
+        "appName": "platform-support-min",
+        "brand": "DemoBrand",
+        "brandDomain": "example.com",
+        "stage": "Dev",
+        "geoAllowlist": "none",
+        "crmType": "none",
+        "profileType": "none",
+        "customerId": "demo-minimal"
+      }
+    }
+  }
+}

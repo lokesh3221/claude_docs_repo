@@ -1,0 +1,44 @@
+[
+  {
+    "ticket_id": 1001,
+    "masked_description": "Customer cannot receive OTP during login.",
+    "service_type": "Login",
+    "primary_category": "OTP Issues",
+    "score_reasoning": "OTP delivery issue maps to Login > OTP Issues."
+  },
+  {
+    "ticket_id": 1002,
+    "masked_description": "Payment failed when upgrading subscription plan.",
+    "service_type": "Billing",
+    "primary_category": "Payment Failed",
+    "score_reasoning": "Declined payment maps to Billing category."
+  },
+  {
+    "ticket_id": 1003,
+    "masked_description": "Profile shows incorrect email address after update.",
+    "service_type": "Account",
+    "primary_category": "Profile Mismatch",
+    "score_reasoning": "Wrong profile data maps to Account > Profile Mismatch."
+  },
+  {
+    "ticket_id": 1004,
+    "masked_description": "Export feature returns a server error.",
+    "service_type": "Product",
+    "primary_category": "Feature Not Working",
+    "score_reasoning": "Broken feature maps to Product category."
+  },
+  {
+    "ticket_id": 1005,
+    "masked_description": "Forgot password link expired before reset completed.",
+    "service_type": "Login",
+    "primary_category": "Password Reset",
+    "score_reasoning": "Password reset issue maps to Login category."
+  },
+  {
+    "ticket_id": 1006,
+    "masked_description": "General question about available support channels.",
+    "service_type": "General",
+    "primary_category": "General Inquiry",
+    "score_reasoning": "Unclassified question uses fallback category."
+  }
+]

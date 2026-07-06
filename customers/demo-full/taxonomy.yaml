@@ -1,0 +1,49 @@
+defaults:
+  fallback_service: General
+  fallback_category: General Inquiry
+services:
+  General:
+    description: General customer support inquiries
+    categories:
+      General Inquiry:
+        description: Uncategorized support request
+        examples:
+          - "I need help with my account"
+          - "General question about the product"
+  Login:
+    description: Account access and authentication issues
+    categories:
+      Password Reset:
+        description: Password recovery and reset issues
+        examples:
+          - "Forgot my password"
+          - "Reset link not working"
+      OTP Issues:
+        description: One-time password delivery or validation problems
+        examples:
+          - "OTP not received"
+          - "OTP expired before I could enter it"
+  Billing:
+    description: Payment and subscription issues
+    categories:
+      Payment Failed:
+        description: Failed or declined payments
+        examples:
+          - "My payment was declined"
+          - "Charged twice for subscription"
+  Account:
+    description: Profile and account data issues
+    categories:
+      Profile Mismatch:
+        description: Incorrect name, email, or account details shown
+        examples:
+          - "Wrong name displayed on my profile"
+          - "Account details do not match records"
+  Product:
+    description: Product usage and feature questions
+    categories:
+      Feature Not Working:
+        description: Application feature errors or unexpected behavior
+        examples:
+          - "Dashboard does not load"
+          - "Export button returns an error"

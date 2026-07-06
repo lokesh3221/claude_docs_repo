@@ -1,0 +1,9 @@
+tools:
+  search_knowledge_base: true
+  classify_ticket: true
+  raise_ticket: true
+  get_order_details: true
+integrations:
+  crm: mock
+  profile: mock
+  orders: mock

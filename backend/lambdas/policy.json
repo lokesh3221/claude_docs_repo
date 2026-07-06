@@ -1,0 +1,218 @@
+{
+  "data-ingestion": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadTicketFiles",
+        "Effect": "Allow",
+        "Action": ["s3:GetObject"],
+        "Resource": ["${ticket_classification_prefix_arn}"]
+      },
+      {
+        "Sid": "ListKnowledgeBucket",
+        "Effect": "Allow",
+        "Action": ["s3:ListBucket"],
+        "Resource": ["${knowledge_bucket_arn}"]
+      },
+      {
+        "Sid": "ReadRdsSecret",
+        "Effect": "Allow",
+        "Action": ["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"],
+        "Resource": ["${rds_secret_arn}"]
+      },
+      {
+      "Sid": "InvokeEmbedAndConverseModel",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:${region}:${account}:inference-profile/*"
+      ]
+    }
+    ]
+  },
+  "data-ingestion-textbot": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "StartKnowledgeBaseIngestion",
+        "Effect": "Allow",
+        "Action": ["bedrock:StartIngestionJob"],
+        "Resource": ["${knowledge_base_arn}", "${data_source_arn}"]
+      },
+      {
+        "Sid": "ListKnowledgeBucket",
+        "Effect": "Allow",
+        "Action": ["s3:ListBucket"],
+        "Resource": ["${knowledge_bucket_arn}"]
+      },
+      {
+        "Sid": "ReadInputFiles",
+        "Effect": "Allow",
+        "Action": ["s3:GetObject"],
+        "Resource": ["${textbot_input_prefix_arn}"]
+      },
+      {
+        "Sid": "WriteProcessedFiles",
+        "Effect": "Allow",
+        "Action": ["s3:PutObject"],
+        "Resource": ["${textbot_output_prefix_arn}"]
+      },
+      {
+        "Sid": "InvokeEmbedAndConverseModel",
+        "Effect": "Allow",
+        "Action": [
+          "bedrock:InvokeModel",
+          "bedrock:InvokeModelWithResponseStream"
+        ],
+        "Resource": [
+          "arn:aws:bedrock:*::foundation-model/*",
+          "arn:aws:bedrock:${region}:${account}:inference-profile/*"
+        ]
+      }
+    ]
+  },
+  "data-ingestion-textbot-preprocessing": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ListKnowledgeBucket",
+        "Effect": "Allow",
+        "Action": ["s3:ListBucket"],
+        "Resource": ["${knowledge_bucket_arn}"]
+      },
+      {
+        "Sid": "ReadInputPdfs",
+        "Effect": "Allow",
+        "Action": ["s3:GetObject"],
+        "Resource": ["${textbot_input_prefix_arn}"]
+      },
+      {
+        "Sid": "WriteProcessedKnowledgeBase",
+        "Effect": "Allow",
+        "Action": ["s3:PutObject"],
+        "Resource": ["${textbot_output_prefix_arn}", "${textbot_temp_prefix_arn}"]
+      },
+      {
+        "Sid": "DeleteTempFiles",
+        "Effect": "Allow",
+        "Action": ["s3:DeleteObject"],
+        "Resource": ["${textbot_temp_prefix_arn}"]
+      },
+      {
+        "Sid": "ReadCustomerConfigPack",
+        "Effect": "Allow",
+        "Action": ["s3:GetObject"],
+        "Resource": ["${config_bucket_objects_arn}"]
+      },
+      {
+      "Sid": "InvokeEmbedAndConverseModel",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:${region}:${account}:inference-profile/*"
+      ]
+    }
+    ]
+  },
+  "ticket-classification": {
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadRdsSecret",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:DescribeSecret"
+      ],
+      "Resource": ["${rds_secret_arn}"]
+    },
+    {
+      "Sid": "ReadCustomerConfigPack",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": ["${config_bucket_objects_arn}"]
+    },
+    {
+      "Sid": "InvokeEmbedAndConverseModel",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:${region}:${account}:inference-profile/*"
+      ]
+    }
+  ]
+},
+  "websocket-authorizer": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DescribeCognitoUserPool",
+        "Effect": "Allow",
+        "Action": [
+          "cognito-idp:DescribeUserPool",
+          "cognito-idp:DescribeUserPoolClient"
+        ],
+        "Resource": [
+          "arn:aws:cognito-idp:${region}:${account}:userpool/*"
+        ]
+      }
+    ]
+  },
+  "websocket-connect": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "StoreConnection",
+        "Effect": "Allow",
+        "Action": ["dynamodb:PutItem"],
+        "Resource": ["${session_table_arn}"]
+      }
+    ]
+  },
+  "websocket-disconnect": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DeleteConnection",
+        "Effect": "Allow",
+        "Action": ["dynamodb:DeleteItem"],
+        "Resource": ["${session_table_arn}"]
+      }
+    ]
+  },
+  "websocket-handler": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ReadAndCleanupConnection",
+        "Effect": "Allow",
+        "Action": ["dynamodb:GetItem", "dynamodb:DeleteItem"],
+        "Resource": ["${session_table_arn}"]
+      },
+      {
+        "Sid": "ManageWebSocketConnections",
+        "Effect": "Allow",
+        "Action": ["execute-api:ManageConnections"],
+        "Resource": ["${execute_api_connections_arn}"]
+      },
+      {
+        "Sid": "InvokeAgentCoreRuntime",
+        "Effect": "Allow",
+        "Action": ["bedrock-agentcore:InvokeAgentRuntime"],
+        "Resource": ["${agentcore_runtime_arn}"]
+      }
+    ]
+  }
+}

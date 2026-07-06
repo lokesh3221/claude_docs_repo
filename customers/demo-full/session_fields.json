@@ -1,0 +1,14 @@
+[
+  {
+    "key": "mobile_number",
+    "label": "Mobile Number",
+    "required": true,
+    "placeholder": "e.g. 5550100100"
+  },
+  {
+    "key": "account_id",
+    "label": "Account ID",
+    "required": false,
+    "placeholder": "ACC-000000"
+  }
+]

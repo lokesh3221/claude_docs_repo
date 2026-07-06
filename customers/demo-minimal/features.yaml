@@ -1,0 +1,9 @@
+tools:
+  search_knowledge_base: true
+  classify_ticket: true
+  raise_ticket: false
+  get_order_details: false
+integrations:
+  crm: none
+  profile: none
+  orders: none

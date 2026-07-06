@@ -1,0 +1,9 @@
+blocked_patterns:
+  - "\\b(external\\s*crm|internal\\s*crm|case\\s*360|vendor\\s*portal)\\b"
+redirect_message: "I can assist with {{ brand }} app-related queries only. For internal tool support, please contact your IT support team."
+redact_terms:
+  - external crm
+  - internal crm
+  - case 360
+  - vendor portal
+redact_replacement: "the app"
